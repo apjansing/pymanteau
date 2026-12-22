@@ -26,6 +26,7 @@ def test_site_describes_branding_and_hints(setup):
     _, _, client = setup
     info = client.get("/api/site").get_json()
     assert info["title"] == "Fixturemanteau"
+    assert info["source_plural"] == "Pokémon"
     assert [h["key"] for h in info["hints"]] == ["color", "entry"]
 
 
@@ -99,3 +100,10 @@ def test_art_requires_an_earned_session(setup):
     client.get("/api/daily")
     assert client.get("/api/daily/art?target=left&kind=art&token=nobody").status_code == 403
     assert client.get("/api/daily/art?target=up&kind=art").status_code == 400
+
+
+def test_source_plural_defaults_to_an_s():
+    from pymanteau.site import Branding
+
+    assert Branding(title="t", word_label="w", source_label="Pal").sources == "Pals"
+    assert Branding(title="t", word_label="w", source_label="Pokémon", source_plural="Pokémon").sources == "Pokémon"

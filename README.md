@@ -22,6 +22,15 @@ uv sync
 uv run pytest
 ```
 
+The frontend is one build for every site; it themes itself from `GET /api/site`.
+
+```sh
+pymanteau --site your_site:SITE serve        # API on :5000
+cd frontend && npm install && npm run dev    # Vite proxies /api to :5000
+```
+
+In production, `npm run build` and point `FRONTEND_DIST` at `frontend/dist`; Flask serves it same-origin.
+
 ## Status
 
 Being extracted from Pokémonteau. The plan and tickets are in [.scratch/pymanteau/](.scratch/pymanteau/map.md).

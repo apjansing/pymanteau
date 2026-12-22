@@ -1,0 +1,132 @@
+.wordle-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  width: 100%;
+}
+
+.guess-history {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 20px;
+  max-height: 260px; /* cap the history so a stream of guesses can't grow the page */
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.guess-row {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  width: 100%;
+}
+
+.history-row .letter-box {
+  pointer-events: none;
+}
+
+.letter-box {
+  flex: 1 1 0; /* share the row width equally; shrink to fit long words on mobile */
+  min-width: 0;
+  max-width: 50px;
+  aspect-ratio: 1 / 1;
+  border: 2px solid #4a4a4a;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: clamp(0.8rem, 4.5vw, 1.8rem);
+  font-weight: bold;
+  padding: 0;
+  text-transform: uppercase;
+  background: #1a1a1a;
+  color: #e0e0e0;
+  transition: all 0.2s ease;
+  text-align: center;
+}
+
+.letter-box:focus {
+  outline: none;
+  border-color: var(--accent-500);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent-500) 30%, transparent);
+}
+
+.letter-box.filled {
+  border-color: #6a6a6a;
+  background: #2d2d2d;
+  color: #ffffff;
+}
+
+.letter-box.correct {
+  background: #6aaa64;
+  border-color: #6aaa64;
+  color: white;
+  animation: flip 0.5s ease;
+}
+
+.letter-box.present {
+  background: #c9b458;
+  border-color: #c9b458;
+  color: white;
+  animation: flip 0.5s ease;
+}
+
+.letter-box.incorrect {
+  background: #787c7e;
+  border-color: #787c7e;
+  color: white;
+  animation: flip 0.5s ease;
+}
+
+@keyframes flip {
+  0% {
+    transform: rotateX(0);
+  }
+  50% {
+    transform: rotateX(-90deg);
+  }
+  100% {
+    transform: rotateX(0);
+  }
+}
+
+.current-row input {
+  caret-color: transparent;
+}
+
+.submit-btn {
+  padding: 12px 30px;
+  font-size: 1rem;
+  background: #667eea;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.submit-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+  background: #7b8fff;
+}
+
+.submit-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  background: #4a4a4a;
+}
+
+.submit-btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+@media (max-width: 768px) {
+  /* Box size is flex-driven now (shrinks to fit long words); just tighten gaps. */
+  .guess-row {
+    gap: 4px;
+  }
+}
