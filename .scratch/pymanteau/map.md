@@ -23,7 +23,7 @@ Then: a write-up of what a movies site needs (genre groups, several puzzles a da
 2. [Corpus interface, pool generation, runway report](./issues/02-corpus-and-pool.md) — built 2026-12-22, parity with Pokémonteau.
 3. [Day selection with per-site settings](./issues/03-selection.md) — built 2026-12-22, parity with Pokémonteau.
 4. [SQLite store and schedule operations](./issues/04-store-and-schedule.md) — built 2026-12-22.
-5. [Serving: economy, grading, hints, API](./issues/05-serving.md)
+5. [Serving: economy, grading, hints, API](./issues/05-serving.md) — built 2026-12-22.
 6. [Themed frontend](./issues/06-frontend.md)
 7. [Pokémonteau generates through pymanteau](./issues/07-pokemonteau-adopts.md)
 8. [palmanteau, locally](./issues/08-palmanteau.md)
