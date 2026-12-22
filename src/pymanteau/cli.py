@@ -1,11 +1,11 @@
 """The ``pymanteau`` command line, for any site.
 
-    pymanteau --site palmanteau.site:SITE generate [--prune] [--dry-run]
-    pymanteau --site palmanteau.site:SITE fill [--today YYYY-MM-DD]
-    pymanteau --site palmanteau.site:SITE runway
-    pymanteau --site palmanteau.site:SITE pin YYYY-MM-DD POOL_ID
-    pymanteau --site palmanteau.site:SITE review POOL_ID allowed|rejected [REASON]
-    pymanteau --site palmanteau.site:SITE serve [--port 5000]
+    pymanteau --site mysite:SITE generate [--prune] [--dry-run]
+    pymanteau --site mysite:SITE fill [--today YYYY-MM-DD]
+    pymanteau --site mysite:SITE runway
+    pymanteau --site mysite:SITE pin YYYY-MM-DD POOL_ID
+    pymanteau --site mysite:SITE review POOL_ID allowed|rejected [REASON]
+    pymanteau --site mysite:SITE serve [--port 5000]
 
 ``--site`` defaults to ``$PYMANTEAU_SITE``.
 """
