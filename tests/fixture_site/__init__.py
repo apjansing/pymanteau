@@ -26,7 +26,7 @@ def entries():
 def site(db_path=None, **kw):
     return Site(
         slug="fixture",
-        branding=Branding(title="Fixturemanteau", word_label="Fixturemanteau", source_label="Pokémon"),
+        branding=Branding(title="Fixturemanteau", word_label="Fixturemanteau", source_label="Pokémon", source_plural="Pokémon"),
         load_entries=entries,
         epoch=date(2026, 12, 1),
         db_path=db_path,

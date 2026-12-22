@@ -19,7 +19,9 @@ from pymanteau.puzzles.schedule import ScheduleSettings, SeedProfile
 @dataclass(frozen=True)
 class Branding:
     """What the frontend shows. ``word_label`` names the blend (a "Pokémonteau",
-    a "palmanteau"); ``source_label`` names an entry ("Pokémon", "Pal")."""
+    a "palmanteau"); ``source_label`` names an entry ("Pokémon", "Pal") and
+    ``source_plural`` its plural, which defaults to ``source_label + "s"`` — set it
+    for words like "Pokémon" that don't take an s."""
 
     title: str
     word_label: str
@@ -28,6 +30,11 @@ class Branding:
     palette: Mapping[str, str] = field(default_factory=dict)  # CSS custom properties
     attribution: Optional[tuple[str, str]] = None  # (text, url), shown wherever data appears
     disclaimer: str = ""
+    source_plural: str = ""
+
+    @property
+    def sources(self) -> str:
+        return self.source_plural or f"{self.source_label}s"
 
 
 @dataclass

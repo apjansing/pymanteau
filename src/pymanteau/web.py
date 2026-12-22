@@ -52,6 +52,7 @@ def site_payload(site) -> dict:
         "title": b.title,
         "word_label": b.word_label,
         "source_label": b.source_label,
+        "source_plural": b.sources,
         "tagline": b.tagline,
         "palette": dict(b.palette),
         "attribution": {"text": b.attribution[0], "url": b.attribution[1]} if b.attribution else None,

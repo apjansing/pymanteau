@@ -1,0 +1,64 @@
+:root {
+  /* ---- Palette -------------------------------------------------------------
+     Defaults are Pokémonteau's, measured against the dark surfaces (#1a1a1a
+     page, #2d2d2d card). A site overrides any of them through its branding
+     palette (GET /api/site), applied to :root at load.
+
+     --accent is a *surface* colour (white text on it); --accent-500/400/300 are
+     text tints of it that pass AA on the card. --mark is for the logo only:
+     a bright yellow there would read like the amber "wrong position" tile.
+
+     The green/amber/grey feedback colours are deliberately NOT themed: they
+     are load-bearing and read at a glance. */
+  --accent: #3b4cca;        /* solid surfaces; white on it = 6.83 */
+  --accent-500: #8993df;    /* accent text          — 4.79 on card (AA) */
+  --accent-400: #9da5e4;    /* emphasis text        — 5.86 on card */
+  --accent-300: #c4c9ef;    /* high-contrast values — 8.49 on card */
+  --danger: #ff4d4d;         /* 4.21, forfeit/destructive UI */
+  --mark: #ffcb05;      /* logo mark only */
+
+  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  /* Dark-only app: don't let the OS light scheme force a white page. */
+  color-scheme: dark;
+  color: rgba(255, 255, 255, 0.87);
+  background-color: #1a1a1a;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html {
+  background-color: #1a1a1a;
+  /* Always reserve the scrollbar gutter so toggling content (e.g. the Legend)
+     can never shift the layout width. */
+  scrollbar-gutter: stable;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background-color: #1a1a1a;
+}
+
+a {
+  font-weight: 500;
+  color: var(--accent-500);
+  text-decoration: inherit;
+}
+a:hover {
+  color: var(--accent-400);
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+button:focus-visible {
+  outline: 4px auto -webkit-focus-ring-color;
+}
