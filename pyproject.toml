@@ -1,0 +1,23 @@
+[project]
+name = "pymanteau"
+version = "0.1.0"
+description = "Engine for daily name-blending puzzle sites: splice two names at a shared sound, grade the blends, schedule one a day."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+# g2p_en predicts pronunciations of invented names; only needed to (re)build a
+# corpus's phoneme snapshot, never to generate a pool or serve puzzles.
+pronounce = ["g2p_en>=2.0.0"]
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
