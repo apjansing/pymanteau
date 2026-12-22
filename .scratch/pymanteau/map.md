@@ -21,7 +21,7 @@ Then: a write-up of what a movies site needs (genre groups, several puzzles a da
 
 1. [Extract the linguistics layer](./issues/01-extract-linguistics.md) — built 2026-12-22.
 2. [Corpus interface, pool generation, runway report](./issues/02-corpus-and-pool.md) — built 2026-12-22, parity with Pokémonteau.
-3. [Day selection with per-site settings](./issues/03-selection.md)
+3. [Day selection with per-site settings](./issues/03-selection.md) — built 2026-12-22, parity with Pokémonteau.
 4. [SQLite store and schedule operations](./issues/04-store-and-schedule.md)
 5. [Serving: economy, grading, hints, API](./issues/05-serving.md)
 6. [Themed frontend](./issues/06-frontend.md)
