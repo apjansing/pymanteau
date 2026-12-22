@@ -1,7 +1,7 @@
 """A site: one game on the engine — a corpus plus its settings and branding.
 
 A site package builds one ``Site`` and points the command line at it
-(``pymanteau --site palmanteau.site:SITE fill``). Loaders are callables so
+(``pymanteau --site mysite:SITE fill``). Loaders are callables so
 importing a site is cheap; nothing is read until a command needs it.
 """
 from __future__ import annotations

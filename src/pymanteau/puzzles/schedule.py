@@ -46,8 +46,7 @@ class TreatRule:
 
 @dataclass(frozen=True)
 class ScheduleSettings:
-    """A site's selection knobs. The defaults suit a small corpus; Pokémonteau's
-    are ``POKEMONTEAU_SETTINGS``."""
+    """A site's selection knobs. The defaults suit a small corpus."""
 
     depth_floor: int = 1
     quotas: tuple[DepthQuota, ...] = ()
@@ -62,17 +61,6 @@ class ScheduleSettings:
         if self.treat:
             spans.append(self.treat.spacing_days)
         return max(spans, default=0)
-
-
-#: Pokémonteau's settings (ADR-0009, ADR-0017, ADR-0021): floor 2, a depth-2
-#: seam at least every 3 days, depth-3 weekly, depth-4+ treats at most monthly.
-POKEMONTEAU_SETTINGS = ScheduleSettings(
-    depth_floor=2,
-    quotas=(DepthQuota(2, 3), DepthQuota(3, 7)),
-    treat=TreatRule(4, 28),
-    cooldown_days=4,
-    n_bands=7,
-)
 
 
 @dataclass(frozen=True)

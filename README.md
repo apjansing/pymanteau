@@ -33,4 +33,4 @@ In production, `npm run build`, point `FRONTEND_DIST` at `frontend/dist`, and ru
 
 ## Status
 
-Being extracted from Pokémonteau. The plan and tickets are in [.scratch/pymanteau/](.scratch/pymanteau/map.md).
+Early (0.1): the API may still change.

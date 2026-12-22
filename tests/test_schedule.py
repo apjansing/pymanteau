@@ -11,7 +11,6 @@ import pytest
 
 from pymanteau.puzzles.levers import Levers
 from pymanteau.puzzles.schedule import (
-    POKEMONTEAU_SETTINGS,
     Candidate,
     DepthQuota,
     ScheduleSettings,
@@ -207,7 +206,16 @@ def _fill(pool, days, settings, prior_depths=None):
 
 
 FLOOR_2 = ScheduleSettings(depth_floor=2)
-QUOTAS_ONLY = replace(POKEMONTEAU_SETTINGS, depth_floor=1, n_bands=1)
+# A large corpus's rules: floor 2, a depth-2 seam at least every 3 days, depth 3
+# weekly, depth-4+ treats at most monthly, seven difficulty bands.
+DEEP = ScheduleSettings(
+    depth_floor=2,
+    quotas=(DepthQuota(2, 3), DepthQuota(3, 7)),
+    treat=TreatRule(4, 28),
+    cooldown_days=4,
+    n_bands=7,
+)
+QUOTAS_ONLY = replace(DEEP, depth_floor=1, n_bands=1)
 
 
 class TestDepthFloor:
@@ -265,7 +273,7 @@ class TestDepthQuotas:
         assert required_depth(MONDAY, {MONDAY - timedelta(days=1): 3}, quotas) == 1
 
     def test_lookback_covers_the_longest_rule(self):
-        assert POKEMONTEAU_SETTINGS.lookback_days == 28
+        assert DEEP.lookback_days == 28
         assert ScheduleSettings().lookback_days == 0
         assert ScheduleSettings(treat=TreatRule(4, 60)).lookback_days == 60
 
