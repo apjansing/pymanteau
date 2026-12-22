@@ -11,6 +11,8 @@ dependencies = []
 # g2p_en predicts pronunciations of invented names; only needed to (re)build a
 # corpus's phoneme snapshot, never to generate a pool or serve puzzles.
 pronounce = ["g2p_en>=2.0.0"]
+# The HTTP API and a production server.
+web = ["flask>=3.0", "gunicorn>=23"]
 
 [project.scripts]
 pymanteau = "pymanteau.cli:main"

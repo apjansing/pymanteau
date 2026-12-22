@@ -35,3 +35,20 @@ def site(db_path=None, **kw):
 
 
 SITE = site()
+
+
+def hints():
+    """Fixture hints: colour is shared by eevee and charmander but unique to
+    vaporeon (a giveaway there); every entry has a prose entry."""
+    from pymanteau.hints import HintSpec, TableHints, redact
+
+    schema = [
+        HintSpec("color", "Color", 5, "text", "Looks"),
+        HintSpec("entry", "Pokédex entry", 15, "prose"),
+    ]
+    colors = {"eevee": "brown", "charmander": "brown", "vaporeon": "blue"}
+    table = {
+        key: {"color": colors.get(key), "entry": redact(f"{key.title()} is a fixture.", [key])}
+        for key in PHONEMES
+    }
+    return TableHints(schema, table)
