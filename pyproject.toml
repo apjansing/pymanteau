@@ -12,6 +12,9 @@ dependencies = []
 # corpus's phoneme snapshot, never to generate a pool or serve puzzles.
 pronounce = ["g2p_en>=2.0.0"]
 
+[project.scripts]
+pymanteau = "pymanteau.cli:main"
+
 [dependency-groups]
 dev = ["pytest>=8"]
 
