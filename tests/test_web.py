@@ -107,3 +107,14 @@ def test_source_plural_defaults_to_an_s():
 
     assert Branding(title="t", word_label="w", source_label="Pal").sources == "Pals"
     assert Branding(title="t", word_label="w", source_label="Pokémon", source_plural="Pokémon").sources == "Pokémon"
+
+
+def test_wsgi_serves_the_site_named_in_the_environment(tmp_path, monkeypatch):
+    import importlib
+    import sys
+
+    monkeypatch.setenv("PYMANTEAU_SITE", "tests.fixture_site:SITE")
+    monkeypatch.setenv("PYMANTEAU_DB", str(tmp_path / "wsgi.sqlite3"))
+    sys.modules.pop("pymanteau.wsgi", None)
+    wsgi = importlib.import_module("pymanteau.wsgi")
+    assert wsgi.app.test_client().get("/api/site").get_json()["title"] == "Fixturemanteau"

@@ -9,6 +9,10 @@ const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || '/api';
 const STRUCT_LABEL = { first_letter: 'First letter', last_letter: 'Last letter' };
 const NAMES_LIST = 'source-names';
 
+// "an 8-letter", "an 11-letter", "an 18-letter"; "a 7-letter" otherwise.
+// Letter counts stay under 100, so the rule needn't go further.
+const article = (n) => (String(n).startsWith('8') || n === 11 || n === 18 ? 'an' : 'a');
+
 const post = (path, body) =>
   fetch(`${API_BASE_URL}${path}`, {
     method: 'POST',
@@ -225,7 +229,7 @@ function App() {
       <header className="app-header">
         <h1>{title}</h1>
         <p className="subtitle">
-          Blend the two source {sourcePlural} into a {wordShape.letter_count}-letter {wordLabel}.
+          Blend the two source {sourcePlural} into {article(wordShape.letter_count)} {wordShape.letter_count}-letter {wordLabel}.
         </p>
         <div className="scoreboard">
           <span className="bank">Bank {session.bank}</span>

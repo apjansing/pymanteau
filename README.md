@@ -29,7 +29,7 @@ pymanteau --site your_site:SITE serve        # API on :5000
 cd frontend && npm install && npm run dev    # Vite proxies /api to :5000
 ```
 
-In production, `npm run build` and point `FRONTEND_DIST` at `frontend/dist`; Flask serves it same-origin.
+In production, `npm run build`, point `FRONTEND_DIST` at `frontend/dist`, and run `gunicorn pymanteau.wsgi:app` with `PYMANTEAU_SITE` set; Flask serves the frontend same-origin.
 
 ## Status
 
